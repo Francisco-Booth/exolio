@@ -1,19 +1,23 @@
-# 🎈 Blank app template
+# Exolio AI
 
-A simple Streamlit app template for you to modify!
+AI text detection application — custom DeBERTa-v3-large model fine-tuned on 1.9 million human and AI-generated text samples.
 
-[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://blank-app-template.streamlit.app/)
+## Live App
+👉 [app.exolio.com](https://app.exolio.com)
 
-### How to run it on your own machine
+## Stack
+- **Model:** DeBERTa-v3-large, fine-tuned on Vast.ai GPU instances, hosted on HuggingFace
+- **Backend:** FastAPI on Railway, disk-cached model, average inference < 2s
+- **Frontend:** Next.js 15 on Vercel
+- **Database:** Supabase PostgreSQL with RLS across 11 tables
+- **Auth:** Supabase Auth with full email confirmation flow
+- **Payments:** Stripe subscription billing with webhook-triggered plan upgrades
+- **Email:** Resend transactional email
+- **Rate limiting:** FingerprintJS anonymous rate limiting
 
-1. Install the requirements
-
-   ```
-   $ pip install -r requirements.txt
-   ```
-
-2. Run the app
-
-   ```
-   $ streamlit run streamlit_app.py
-   ```
+## Features
+- Sentence-level highlighting showing exactly which sentences flagged
+- Correctable false positive system
+- Detection of AI humaniser bypass tools
+- Free tier (3 checks/month) and paid tier (£4.99/mo or £29.99/yr)
+- Autonomous monitoring agent built on Claude Managed Agents
